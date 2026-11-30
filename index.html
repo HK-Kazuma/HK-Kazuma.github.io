@@ -435,11 +435,12 @@
       line-height: 2;
     }
 
-    /* ── Skills (horizontal marquees) ── */
+    /* ── Skills (floating chips) ── */
     .skill-marquees {
       display: flex;
+      --chip-gap: clamp(1.2rem, 4.5vw, 2.8rem); /* チップ同士の間隔 */
       flex-direction: column;
-      gap: 1.6rem;
+      gap: 1.4rem;
     }
 
     .skill-cat__label {
@@ -449,48 +450,16 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: #a9aeb8;
-      margin-bottom: 0.7rem;
+      margin-bottom: 0;
+      text-align: center;
     }
 
-    .marquee {
-      position: relative;
-      overflow: hidden;
-      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
-              mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
-    }
-
-    /* Fallback / no-JS: plain horizontal scroll */
     .chip-list {
       display: flex;
-      gap: 0.7rem;
-      overflow-x: auto;
-      padding-bottom: 0.15rem;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-    }
-    .chip-list::-webkit-scrollbar { display: none; }
-
-    /* JS-enhanced: infinite auto-scroll */
-    .marquee.is-live { overflow: hidden; }
-    .marquee.is-live .chip-list {
-      overflow: visible;
-      width: max-content;
-      gap: 0;
-      flex-wrap: nowrap;
-      animation: marquee-scroll var(--dur, 40s) linear infinite;
-    }
-    .marquee-group {
-      display: flex;
-      gap: 0.7rem;
-      padding-right: 0.7rem;
-      flex: 0 0 auto;
-    }
-    .marquee.is-live.marquee--reverse .chip-list { animation-direction: reverse; }
-    .marquee.is-live:hover .chip-list { animation-play-state: paused; }
-
-    @keyframes marquee-scroll {
-      from { transform: translateX(0); }
-      to   { transform: translateX(-50%); }
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--chip-gap);
+      padding: 1.25rem 0.8rem; /* 浮遊して動く分の余白 */
     }
 
     /* Hologram-projected chips */
@@ -515,6 +484,10 @@
       text-shadow: 0 0 6px rgba(127, 196, 214, 0.55);
       white-space: nowrap;
       overflow: hidden;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y; /* タッチ: 横はドラッグ、縦はページスクロール */
       transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
     /* scanline sheen */
@@ -535,8 +508,9 @@
       mix-blend-mode: screen;
       opacity: 0.6;
     }
-    .marquee:not(.is-live) .chip:hover,
-    .marquee.is-live:hover .chip:hover {
+    .chip.is-dragging { cursor: grabbing; }
+    .chip:hover,
+    .chip.is-dragging {
       border-color: rgba(127, 196, 214, 0.7);
       background: linear-gradient(180deg, rgba(127, 196, 214, 0.22), rgba(127, 196, 214, 0.09));
       box-shadow:
@@ -550,6 +524,7 @@
       height: 20px;
       display: block;
       flex: 0 0 auto;
+      pointer-events: none; /* アイコン画像のネイティブドラッグを防ぐ */
       /* keep each icon's own color, add a projected glow */
       filter: drop-shadow(0 0 4px rgba(127, 196, 214, 0.55)) brightness(1.06);
       opacity: 0.94;
@@ -572,11 +547,6 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .marquee.is-live .chip-list {
-        animation: none;
-        width: auto;
-        overflow-x: auto;
-      }
       .skill-marquees { animation: none; }
       .chip::after { opacity: 0.4; }
     }
@@ -950,7 +920,7 @@
       .nav-actions { gap: 0.6rem; }
       section { padding: 2.8rem 0; }
       .hero { padding-top: 6.5rem; }
-      .skill-marquees { gap: 1.3rem; }
+      .skill-marquees { gap: 1rem; }
       .project-card { border-radius: 14px; }
       .contact-grid { gap: 12px; }
       .contact-card { padding: 1.1rem 0.6rem; }
@@ -1027,47 +997,39 @@
 
         <div class="skill-cat">
           <span class="skill-cat__label">Language</span>
-          <div class="marquee">
-            <div class="chip-list">
-              <span class="chip"><img src="https://cdn.simpleicons.org/python/4B8BBE" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">Python</span>
-              <span class="chip"><img src="https://cdn.simpleicons.org/typescript/3178C6" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">TypeScript</span>
-              <span class="chip"><img src="https://cdn.simpleicons.org/javascript/F7DF1E" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">JavaScript</span>
-            </div>
+          <div class="chip-list">
+            <span class="chip"><img src="https://cdn.simpleicons.org/python/4B8BBE" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">Python</span>
+            <span class="chip"><img src="https://cdn.simpleicons.org/typescript/3178C6" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">TypeScript</span>
+            <span class="chip"><img src="https://cdn.simpleicons.org/javascript/F7DF1E" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">JavaScript</span>
           </div>
         </div>
 
         <div class="skill-cat">
           <span class="skill-cat__label">Framework</span>
-          <div class="marquee">
-            <div class="chip-list">
-              <span class="chip"><img src="https://cdn.simpleicons.org/nextdotjs/FFFFFF" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">Next.js</span>
-              <span class="chip"><img src="https://cdn.simpleicons.org/react/61DAFB" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">React Native</span>
-              <span class="chip"><img src="https://cdn.simpleicons.org/fastapi/009688" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">FastAPI</span>
-              <span class="chip"><img src="https://cdn.simpleicons.org/expo/FFFFFF" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">Expo</span>
-            </div>
+          <div class="chip-list">
+            <span class="chip"><img src="https://cdn.simpleicons.org/nextdotjs/FFFFFF" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">Next.js</span>
+            <span class="chip"><img src="https://cdn.simpleicons.org/react/61DAFB" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">React Native</span>
+            <span class="chip"><img src="https://cdn.simpleicons.org/fastapi/009688" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">FastAPI</span>
+            <span class="chip"><img src="https://cdn.simpleicons.org/expo/FFFFFF" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">Expo</span>
           </div>
         </div>
 
         <div class="skill-cat">
           <span class="skill-cat__label">AI / ML</span>
-          <div class="marquee">
-            <div class="chip-list">
-              <span class="chip"><img src="https://cdn.simpleicons.org/googlegemini/8E75B2" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">Gemini API</span>
-              <span class="chip"><img src="https://cdn.simpleicons.org/claude/D97757" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">Claude API</span>
-              <span class="chip"><img src="https://cdn.simpleicons.org/ollama/FFFFFF" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">Ollama</span>
-              <span class="chip"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#c7ccd3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8h10"/><path d="M7 12h10"/><path d="M7 16h6"/></svg>OCR</span>
-            </div>
+          <div class="chip-list">
+            <span class="chip"><img src="https://cdn.simpleicons.org/googlegemini/8E75B2" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">Gemini API</span>
+            <span class="chip"><img src="https://cdn.simpleicons.org/claude/D97757" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">Claude API</span>
+            <span class="chip"><img src="https://cdn.simpleicons.org/ollama/FFFFFF" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">Ollama</span>
+            <span class="chip"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#c7ccd3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8h10"/><path d="M7 12h10"/><path d="M7 16h6"/></svg>OCR</span>
           </div>
         </div>
 
         <div class="skill-cat">
           <span class="skill-cat__label">Infra</span>
-          <div class="marquee">
-            <div class="chip-list">
-              <span class="chip"><img src="https://cdn.simpleicons.org/supabase/3FCF8E" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">Supabase</span>
-              <span class="chip"><img src="https://cdn.simpleicons.org/firebase/FFCA28" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">Firebase</span>
-              <span class="chip"><img src="https://cdn.simpleicons.org/github/FFFFFF" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">GitHub</span>
-            </div>
+          <div class="chip-list">
+            <span class="chip"><img src="https://cdn.simpleicons.org/supabase/3FCF8E" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">Supabase</span>
+            <span class="chip"><img src="https://cdn.simpleicons.org/firebase/FFCA28" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">Firebase</span>
+            <span class="chip"><img src="https://cdn.simpleicons.org/github/FFFFFF" alt="" width="20" height="20" loading="lazy" onerror="this.remove()">GitHub</span>
           </div>
         </div>
 
@@ -1389,70 +1351,186 @@
       field.appendChild(frag);
     })();
 
-    /* ── Skills marquees ── */
+    /* ── Skills: zero-gravity float ──
+       常にゆっくり漂い、スクロールすると慣性で流されてから元の位置に戻る。
+       カード写真の拡大と同じく、ゆるやかな動きなので reduced-motion でも有効。
+       ドラッグで移動でき、横は画面内、縦はテーマの帯の中に収まる。 */
     (function () {
-      var marquees = Array.prototype.slice.call(document.querySelectorAll('#skillMarquees .marquee'));
-      if (!marquees.length) return;
+      var root = document.getElementById('skillMarquees');
+      if (!root || !('IntersectionObserver' in window)) return;
 
-      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduce) return;
+      var chips = root.getElementsByClassName('chip');
+      var RANGE_Y = 18;   /* 縦に動かせる量(px) */
+      var OVER_Y = 40;    /* 帯の外へ引っ張れる上限(px) */
+      var EDGE = 8;       /* 画面端との余白(px) */
+      var cats = Array.prototype.slice.call(root.querySelectorAll('.skill-cat'));
+      var lastY = window.scrollY;
+      var push = 0;   /* 直近のスクロール量 */
+      var frame = 0;
+      var prev = 0;
+      var top = 2;
 
-      marquees.forEach(function (mq) {
-        mq._baseHTML = mq.querySelector('.chip-list').innerHTML;
-      });
+      /* 0〜1 の固定の疑似乱数（チップごとの動きは毎回同じ） */
+      function rand(n) {
+        var x = Math.sin(n * 127.1) * 43758.5453;
+        return x - Math.floor(x);
+      }
 
-      function build(mq, index) {
-        var list = mq.querySelector('.chip-list');
-        mq.classList.remove('is-live', 'marquee--reverse');
-        list.style.removeProperty('animation-duration');
-        list.innerHTML = mq._baseHTML;
+      function setup(el) {
+        var index = Array.prototype.indexOf.call(el.parentNode.children, el);
+        var seed = cats.indexOf(el.closest('.skill-cat')) * 20 + index + 1;
+        el._float = {
+          phase: rand(seed) * Math.PI * 2,
+          speed: 0.55 + rand(seed + 0.3) * 0.5,
+          depth: 0.4 + rand(seed + 0.7) * 0.6, /* 奥行き: 大きいほど大きく流れる */
+          tilt: rand(seed + 0.9) < 0.5 ? -1 : 1,
+          y: 0,
+          v: 0,
+          calm: 1,            /* つかんでいる間は漂いを止める */
+          ox: 0, oy: 0,       /* ドラッグで移動した量 */
+          vx: 0, vy: 0,
+          shownX: 0,          /* 現在適用中の横方向の移動量 */
+          drag: null
+        };
+        return el._float;
+      }
 
-        var gap = parseFloat(getComputedStyle(list).columnGap) || 11.2;
-        var base = Array.prototype.slice.call(list.children);
-        var baseWidth = base.reduce(function (w, el) {
-          return w + el.getBoundingClientRect().width + gap;
-        }, 0);
-        if (baseWidth <= 0) return;
+      function clamp(n, min, max) {
+        return Math.max(min, Math.min(max, n));
+      }
 
-        var viewport = mq.clientWidth || 320;
+      /* 画面の左右端から出ない横方向の移動範囲 */
+      function limitX(el, f) {
+        var r = el.getBoundingClientRect();
+        var center = r.left + r.width / 2 - f.shownX; /* 移動前の中心 */
+        var half = el.offsetWidth / 2;
+        var min = EDGE + half - center;
+        var max = document.documentElement.clientWidth - EDGE - half - center;
+        return { min: Math.min(min, 0), max: Math.max(max, 0) };
+      }
 
-        /* one group must be at least as wide as the viewport for a seamless loop */
-        var repeats = 1;
-        while (baseWidth * repeats < viewport + 80) repeats++;
+      /* 帯の外では抵抗がかかる */
+      function resist(y) {
+        var over = Math.abs(y) - RANGE_Y;
+        if (over <= 0) return y;
+        return (y < 0 ? -1 : 1) * (RANGE_Y + OVER_Y * (1 - Math.exp(-over / (OVER_Y * 2))));
+      }
 
-        function makeGroup(hidden) {
-          var g = document.createElement('div');
-          g.className = 'marquee-group';
-          if (hidden) g.setAttribute('aria-hidden', 'true');
-          for (var r = 0; r < repeats; r++) {
-            base.forEach(function (el) { g.appendChild(el.cloneNode(true)); });
-          }
-          return g;
+      /* 手を離した後: 慣性で少し流れ、帯の外ならバネで戻る */
+      function glide(el, f, dt) {
+        if (!f.ox && !f.oy && !f.vx && !f.vy) return;
+        var lim = limitX(el, f);
+        var friction = Math.exp(-3 * dt);
+
+        f.vx *= friction;
+        f.ox += f.vx * dt;
+        if (f.ox < lim.min || f.ox > lim.max) {
+          f.ox = clamp(f.ox, lim.min, lim.max);
+          f.vx *= -0.4;
         }
 
-        list.innerHTML = '';
-        list.appendChild(makeGroup(false));
-        list.appendChild(makeGroup(true));
-
-        var groupWidth = baseWidth * repeats;
-        var dur = Math.max(16, groupWidth / 55); /* ~55px per second */
-        list.style.animationDuration = dur.toFixed(1) + 's';
-
-        if (index % 2 === 1) mq.classList.add('marquee--reverse');
-        mq.classList.add('is-live');
+        var back = clamp(f.oy, -RANGE_Y, RANGE_Y);
+        if (back !== f.oy) {
+          /* 帯の端まで滑らかに戻して、そこで止める */
+          f.vy = 0;
+          f.oy += (back - f.oy) * Math.min(1, dt * 7);
+        } else {
+          f.vy *= friction;
+          f.oy = clamp(f.oy + f.vy * dt, -RANGE_Y, RANGE_Y);
+        }
       }
 
-      function buildAll() {
-        marquees.forEach(build);
+      function tick(now) {
+        var dt = prev ? Math.min((now - prev) / 1000, 0.05) : 0.016;
+        prev = now;
+        var t = now / 1000;
+        var y = window.scrollY;
+        push = Math.max(-1, Math.min(1, (y - lastY) / 40));
+        lastY = y;
+
+        for (var i = 0; i < chips.length; i++) {
+          var el = chips[i];
+          var f = el._float || setup(el);
+
+          /* ゆるいバネ: スクロール方向に押され、ふわっと戻る */
+          var target = push * 11 * f.depth;
+          f.v += ((target - f.y) * 18 - f.v * 3.5) * dt;
+          f.y = Math.max(-12, Math.min(12, f.y + f.v * dt));
+
+          if (!f.drag) glide(el, f, dt);
+          f.calm += ((f.drag ? 0 : 1) - f.calm) * Math.min(1, dt * 8);
+
+          var a = t * f.speed + f.phase;
+          var dx = f.ox + Math.cos(a * 0.7) * 4 * f.depth * f.calm;
+          var dy = f.oy + (Math.sin(a) * 5 * f.depth + f.y) * f.calm;
+          var deg = (Math.sin(a * 0.6) * 1.2 + f.y * 0.12) * f.tilt * f.calm;
+          f.shownX = dx;
+
+          el.style.translate = dx.toFixed(2) + 'px ' + dy.toFixed(2) + 'px';
+          el.style.rotate = deg.toFixed(2) + 'deg';
+        }
+        frame = window.requestAnimationFrame(tick);
       }
 
-      buildAll();
-
-      var t;
-      window.addEventListener('resize', function () {
-        clearTimeout(t);
-        t = setTimeout(buildAll, 200);
+      root.addEventListener('pointerdown', function (e) {
+        var el = e.target.closest('.chip');
+        if (!el || e.button !== 0) return;
+        var f = el._float || setup(el);
+        e.preventDefault();
+        el.setPointerCapture(e.pointerId);
+        el.classList.add('is-dragging');
+        el.style.zIndex = ++top; /* 最後につかんだチップを一番手前に */
+        f.vx = f.vy = 0;
+        /* 帯の外で戻っている途中につかんでも位置が跳ばないようにする */
+        f.oy = clamp(f.oy, -RANGE_Y, RANGE_Y);
+        f.drag = {
+          id: e.pointerId,
+          x: e.clientX - f.ox,
+          y: e.clientY - f.oy,
+          time: e.timeStamp
+        };
       });
+
+      root.addEventListener('pointermove', function (e) {
+        var el = e.target.closest('.chip');
+        var f = el && el._float;
+        if (!f || !f.drag || f.drag.id !== e.pointerId) return;
+        var lim = limitX(el, f);
+        var x = clamp(e.clientX - f.drag.x, lim.min, lim.max);
+        var y = resist(e.clientY - f.drag.y);
+        var dt = Math.max((e.timeStamp - f.drag.time) / 1000, 0.008);
+        f.vx = clamp((x - f.ox) / dt, -400, 400);
+        f.vy = clamp((y - f.oy) / dt, -150, 150);
+        f.ox = x;
+        f.oy = y;
+        f.drag.time = e.timeStamp;
+      });
+
+      function release(e) {
+        var el = e.target.closest('.chip');
+        var f = el && el._float;
+        if (!f || !f.drag || f.drag.id !== e.pointerId) return;
+        /* 止めてから離した場合は流さない */
+        if (e.timeStamp - f.drag.time > 100) f.vx = f.vy = 0;
+        f.drag = null;
+        el.classList.remove('is-dragging');
+      }
+      root.addEventListener('pointerup', release);
+      root.addEventListener('pointercancel', release);
+      root.addEventListener('lostpointercapture', release);
+
+      /* 画面内にあるときだけ動かす */
+      new IntersectionObserver(function (entries) {
+        var visible = entries[entries.length - 1].isIntersecting;
+        if (visible && !frame) {
+          prev = 0;
+          lastY = window.scrollY;
+          frame = window.requestAnimationFrame(tick);
+        } else if (!visible && frame) {
+          window.cancelAnimationFrame(frame);
+          frame = 0;
+        }
+      }).observe(root);
     })();
 
     /* ── Scroll progress ── */
