@@ -1078,6 +1078,44 @@
       <p class="section-label">Works</p>
       <div class="projects">
 
+
+<article class="project-card">
+          <div class="picture">
+            <div class="art art--personal" aria-hidden="true"><span class="art-glyph">DN</span></div>
+            <!-- 画像の差し替え: images/news-digest.jpg を上書きするか、src を変更する（元画像: News_digest_Gamil.png） -->
+            <img src="images/news-digest.jpg" alt="Daily News Digestが配信するメールの画面モックアップ" loading="lazy" onerror="this.remove()">
+            <span class="project-place project-place--personal" data-en="Personal">個人</span>
+          </div>
+          <div class="details">
+            <h3 class="project-name">Daily News Digest</h3>
+            <div class="middle">
+              <p class="project-desc" data-en="A tool that automatically sends news on topics I'm interested in to Gmail every morning at 7 AM. It runs on a schedule via GitHub Actions, with the Claude Haiku API handling article selection, summarization, and translation.">毎朝7時に興味のあるトピックのニュースをGmailに自動送信するツール。GitHub Actionsで定期実行し、Claude Haiku APIで記事の選定・要約・翻訳を行う。</p>
+              <div class="project-detail-section">
+                <p class="project-detail-heading" data-en="Why I built it">なぜ作ったか</p>
+                <p class="project-detail-text" data-en="There were two motivations: gathering information to decide on a research topic, and wanting daily exposure to the latest technology. By staying on top of the latest AI news, I aimed to grasp global trends, identify what's currently in demand or concerning, and connect that to problems around me — ultimately to find a theme worth solving.">研究テーマを決めるための情報収集と、最新技術に日常的に触れたいという2つの動機がある。AI関連の最新情報を得ることで、世界的な潮流を把握し、今求められていることや懸念点を抽出して自分の身の回りの課題と結びつけることで、解決すべきテーマを見出すことを目的とした。</p>
+              </div>
+              <div class="project-detail-section">
+                <p class="project-detail-heading" data-en="Key design choices">工夫した点</p>
+                <p class="project-detail-text" data-en="I tuned the tool to fetch a balanced mix of global and Japanese news. Too many articles kills the motivation to read, so I designed it to keep the volume light enough to sustain as a daily habit.">グローバルなニュースと日本のニュースを同程度のバランスで取得するよう調整した。ニュースの数が多すぎると読む意欲が薄れてしまうため、継続を目的として負担のない量に絞る設計にした。</p>
+              </div>
+            </div>
+            <div class="bottom">
+              <div class="stack-container">
+                <div class="stack-left">Stack</div>
+                <div class="stack-right">
+                  <span class="stack-box"><img src="https://cdn.simpleicons.org/python/4B8BBE" alt="" width="14" height="14" loading="lazy" onerror="this.remove()">Python</span>
+                  <span class="stack-box"><img src="https://cdn.simpleicons.org/claude/D97757" alt="" width="14" height="14" loading="lazy" onerror="this.remove()">Claude API</span>
+                  <span class="stack-box"><img src="https://cdn.simpleicons.org/githubactions/2088FF" alt="" width="14" height="14" loading="lazy" onerror="this.remove()">GitHub Actions</span>
+                  <span class="stack-box"><img src="https://cdn.simpleicons.org/rss/FFA500" alt="" width="14" height="14" loading="lazy" onerror="this.remove()">RSS</span>
+                </div>
+              </div>
+              <div class="buttons-container">
+                <a class="btn" href="https://github.com/HK-Kazuma/AI-dailynews.git" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
         <article class="project-card">
           <div class="picture">
             <div class="art art--intern" aria-hidden="true"><span class="art-glyph">楽</span></div>
@@ -1115,77 +1153,6 @@
           </div>
         </article>
 
-        <article class="project-card">
-          <div class="picture">
-            <div class="art art--hackathon" aria-hidden="true"><span class="art-glyph">SM</span></div>
-            <span class="project-place project-place--hackathon" data-en="Hackathon">ハッカソン</span>
-          </div>
-          <div class="details">
-            <h3 class="project-name">Samurai Meet</h3>
-            <div class="middle">
-              <p class="project-desc" data-en="A real-time matching app connecting visiting foreigners with Japanese locals for in-person meetups, built by a 6-person team over about 3 weeks. I worked on the backend, including location-based real-time proximity matching and chat.">来日外国人と日本人がリアルで交流できるマッチングアプリ。6人チームで約3週間かけて開発。バックエンドを担当し、位置情報を用いたリアルタイム近接マッチングとチャット機能を実装。</p>
-              <div class="project-detail-section">
-                <p class="project-detail-heading" data-en="Why I built it">なぜ作ったか</p>
-                <p class="project-detail-text" data-en="Built by a 6-person team over about 3 weeks for a hackathon themed 'Connect the AI era, create new value.' Drawing on the team's own experience and a survey, we focused on the psychological barrier of wanting to talk to foreigners but being too scared or anxious to approach them, aiming to turn that into real in-person interaction.">「AI時代をつなぐ、新しい価値を創れ」というテーマのもと、6人チームで約3週間かけて開発したハッカソン作品。チームの経験とアンケートから、「外国人と話したいが、話しかけるのが怖い・不安」という心理的障壁に着目し、実際の交流につなげることを目指した。</p>
-              </div>
-              <div class="project-detail-section">
-                <p class="project-detail-heading" data-en="Key design choices">工夫した点</p>
-                <p class="project-detail-text" data-en="I built the backend with Go, PostgreSQL, and HTTP/3 WebTransport, and worked with one other member to implement real-time proximity matching based on location data. For safety, we never show raw location — instead we display area-based counts like '3 people within 500m.' Chat was implemented with WebSocket using a hub pattern for real-time communication. With only 3 weeks to finish, we prioritized features and scoped the implementation accordingly.">バックエンドはGo・PostgreSQL・HTTP/3 WebTransportで構築し、メンバーと2人で位置情報を用いたリアルタイム近接マッチングを実装。位置情報を直接表示せず「500m以内に3人」のようにエリア単位で表示する安全設計を採用した。チャット機能はWebSocketとHubパターンでリアルタイム通信を実装。3週間という限られた期間で完成させるため、機能の優先順位を決めて実装範囲を取捨選択した。</p>
-              </div>
-            </div>
-            <div class="bottom">
-              <div class="stack-container">
-                <div class="stack-left">Stack</div>
-                <div class="stack-right">
-                  <span class="stack-box"><img src="https://cdn.simpleicons.org/go/00ADD8" alt="" width="14" height="14" loading="lazy" onerror="this.remove()">Go</span>
-                  <span class="stack-box"><img src="https://cdn.simpleicons.org/typescript/3178C6" alt="" width="14" height="14" loading="lazy" onerror="this.remove()">TypeScript</span>
-                  <span class="stack-box"><img src="https://cdn.simpleicons.org/postgresql/4169E1" alt="" width="14" height="14" loading="lazy" onerror="this.remove()">PostgreSQL</span>
-                  <span class="stack-box">WebTransport</span>
-                  <span class="stack-box">WebSocket</span>
-                  <span class="stack-box"><img src="https://cdn.simpleicons.org/expo/FFFFFF" alt="" width="14" height="14" loading="lazy" onerror="this.remove()">Expo</span>
-                </div>
-              </div>
-              <div class="buttons-container">
-                <a class="btn" href="https://github.com/HK-Kazuma/Samurai-meet_demo" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <div class="picture">
-            <div class="art art--personal" aria-hidden="true"><span class="art-glyph">DN</span></div>
-            <span class="project-place project-place--personal" data-en="Personal">個人</span>
-          </div>
-          <div class="details">
-            <h3 class="project-name">Daily News Digest</h3>
-            <div class="middle">
-              <p class="project-desc" data-en="A tool that automatically sends news on topics I'm interested in to Gmail every morning at 7 AM. It runs on a schedule via GitHub Actions, with the Claude Haiku API handling article selection, summarization, and translation.">毎朝7時に興味のあるトピックのニュースをGmailに自動送信するツール。GitHub Actionsで定期実行し、Claude Haiku APIで記事の選定・要約・翻訳を行う。</p>
-              <div class="project-detail-section">
-                <p class="project-detail-heading" data-en="Why I built it">なぜ作ったか</p>
-                <p class="project-detail-text" data-en="There were two motivations: gathering information to decide on a research topic, and wanting daily exposure to the latest technology. By staying on top of the latest AI news, I aimed to grasp global trends, identify what's currently in demand or concerning, and connect that to problems around me — ultimately to find a theme worth solving.">研究テーマを決めるための情報収集と、最新技術に日常的に触れたいという2つの動機がある。AI関連の最新情報を得ることで、世界的な潮流を把握し、今求められていることや懸念点を抽出して自分の身の回りの課題と結びつけることで、解決すべきテーマを見出すことを目的とした。</p>
-              </div>
-              <div class="project-detail-section">
-                <p class="project-detail-heading" data-en="Key design choices">工夫した点</p>
-                <p class="project-detail-text" data-en="I tuned the tool to fetch a balanced mix of global and Japanese news. Too many articles kills the motivation to read, so I designed it to keep the volume light enough to sustain as a daily habit.">グローバルなニュースと日本のニュースを同程度のバランスで取得するよう調整した。ニュースの数が多すぎると読む意欲が薄れてしまうため、継続を目的として負担のない量に絞る設計にした。</p>
-              </div>
-            </div>
-            <div class="bottom">
-              <div class="stack-container">
-                <div class="stack-left">Stack</div>
-                <div class="stack-right">
-                  <span class="stack-box"><img src="https://cdn.simpleicons.org/python/4B8BBE" alt="" width="14" height="14" loading="lazy" onerror="this.remove()">Python</span>
-                  <span class="stack-box"><img src="https://cdn.simpleicons.org/claude/D97757" alt="" width="14" height="14" loading="lazy" onerror="this.remove()">Claude API</span>
-                  <span class="stack-box"><img src="https://cdn.simpleicons.org/githubactions/2088FF" alt="" width="14" height="14" loading="lazy" onerror="this.remove()">GitHub Actions</span>
-                  <span class="stack-box"><img src="https://cdn.simpleicons.org/rss/FFA500" alt="" width="14" height="14" loading="lazy" onerror="this.remove()">RSS</span>
-                </div>
-              </div>
-              <div class="buttons-container">
-                <a class="btn" href="https://github.com/HK-Kazuma/AI-dailynews.git" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-              </div>
-            </div>
-          </div>
-        </article>
 
         <article class="project-card">
           <div class="picture">
@@ -1262,6 +1229,43 @@
               </div>
               <div class="buttons-container">
                 <a class="btn" href="https://github.com/geekcamp-meatpie/meat-recipe.git" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+        
+        <article class="project-card">
+          <div class="picture">
+            <div class="art art--hackathon" aria-hidden="true"><span class="art-glyph">SM</span></div>
+            <span class="project-place project-place--hackathon" data-en="Hackathon">ハッカソン</span>
+          </div>
+          <div class="details">
+            <h3 class="project-name">Samurai Meet</h3>
+            <div class="middle">
+              <p class="project-desc" data-en="A real-time matching app connecting visiting foreigners with Japanese locals for in-person meetups, built by a 6-person team over about 3 weeks. I worked on the backend, including location-based real-time proximity matching and chat.">来日外国人と日本人がリアルで交流できるマッチングアプリ。6人チームで約3週間かけて開発。バックエンドを担当し、位置情報を用いたリアルタイム近接マッチングとチャット機能を実装。</p>
+              <div class="project-detail-section">
+                <p class="project-detail-heading" data-en="Why I built it">なぜ作ったか</p>
+                <p class="project-detail-text" data-en="Built by a 6-person team over about 3 weeks for a hackathon themed 'Connect the AI era, create new value.' Drawing on the team's own experience and a survey, we focused on the psychological barrier of wanting to talk to foreigners but being too scared or anxious to approach them, aiming to turn that into real in-person interaction.">「AI時代をつなぐ、新しい価値を創れ」というテーマのもと、6人チームで約3週間かけて開発したハッカソン作品。チームの経験とアンケートから、「外国人と話したいが、話しかけるのが怖い・不安」という心理的障壁に着目し、実際の交流につなげることを目指した。</p>
+              </div>
+              <div class="project-detail-section">
+                <p class="project-detail-heading" data-en="Key design choices">工夫した点</p>
+                <p class="project-detail-text" data-en="I built the backend with Go, PostgreSQL, and HTTP/3 WebTransport, and worked with one other member to implement real-time proximity matching based on location data. For safety, we never show raw location — instead we display area-based counts like '3 people within 500m.' Chat was implemented with WebSocket using a hub pattern for real-time communication. With only 3 weeks to finish, we prioritized features and scoped the implementation accordingly.">バックエンドはGo・PostgreSQL・HTTP/3 WebTransportで構築し、メンバーと2人で位置情報を用いたリアルタイム近接マッチングを実装。位置情報を直接表示せず「500m以内に3人」のようにエリア単位で表示する安全設計を採用した。チャット機能はWebSocketとHubパターンでリアルタイム通信を実装。3週間という限られた期間で完成させるため、機能の優先順位を決めて実装範囲を取捨選択した。</p>
+              </div>
+            </div>
+            <div class="bottom">
+              <div class="stack-container">
+                <div class="stack-left">Stack</div>
+                <div class="stack-right">
+                  <span class="stack-box"><img src="https://cdn.simpleicons.org/go/00ADD8" alt="" width="14" height="14" loading="lazy" onerror="this.remove()">Go</span>
+                  <span class="stack-box"><img src="https://cdn.simpleicons.org/typescript/3178C6" alt="" width="14" height="14" loading="lazy" onerror="this.remove()">TypeScript</span>
+                  <span class="stack-box"><img src="https://cdn.simpleicons.org/postgresql/4169E1" alt="" width="14" height="14" loading="lazy" onerror="this.remove()">PostgreSQL</span>
+                  <span class="stack-box">WebTransport</span>
+                  <span class="stack-box">WebSocket</span>
+                  <span class="stack-box"><img src="https://cdn.simpleicons.org/expo/FFFFFF" alt="" width="14" height="14" loading="lazy" onerror="this.remove()">Expo</span>
+                </div>
+              </div>
+              <div class="buttons-container">
+                <a class="btn" href="https://github.com/HK-Kazuma/Samurai-meet_demo" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
               </div>
             </div>
           </div>
