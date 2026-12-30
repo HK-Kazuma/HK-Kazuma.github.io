@@ -597,6 +597,10 @@
     }
     .picture-split { display: flex; gap: 2px; height: 100%; }
     .picture-half { position: relative; z-index: 1; flex: 1; min-width: 0; overflow: hidden; } /* 左右それぞれの枠内で拡大 */
+    .picture-trio { display: flex; gap: 2px; height: 100%; }
+    .picture-trio > .picture-half { flex: 1; }
+    .picture-col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .picture-col > .picture-half { flex: 1; min-height: 0; }
     .picture img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1); will-change: transform; backface-visibility: hidden; }
     .project-card:hover .picture img { transform: scale(1.08); }
     .picture:has(img) > .art { display: none; } /* 画像の裏で art を動かさない */
@@ -1230,6 +1234,60 @@
               </div>
               <div class="buttons-container">
                 <a class="btn" href="https://github.com/HK-Kazuma/Samurai-meet_demo" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="picture">
+            <div class="art art--hackathon" aria-hidden="true"><span class="art-glyph">GV</span></div>
+            <!-- 画像の差し替え: ①images/gridview-1.jpg(フルページ) ②gridview-2.jpg(V2席) ③gridview-3.jpg(B2席) -->
+            <div class="picture-trio">
+              <div class="picture-half"><img src="images/gridview-1.jpg" alt="GridViewのトップページ全体" loading="lazy" onerror="this.parentNode.remove()"></div>
+              <div class="picture-col">
+                <div class="picture-half"><img src="images/gridview-2.jpg" alt="GridViewのV2席からの眺め" style="object-position: center" loading="lazy" onerror="this.parentNode.remove()"></div>
+                <div class="picture-half"><img src="images/gridview-3.jpg" alt="GridViewのB2席からの眺め" style="object-position: center" loading="lazy" onerror="this.parentNode.remove()"></div>
+              </div>
+            </div>
+            <span class="project-place project-place--hackathon" data-en="Hackathon">ハッカソン</span>
+          </div>
+          <div class="details">
+            <h3 class="project-name">GridView</h3>
+            <div class="middle">
+              <p class="project-desc" data-en="A 3D seat-selection site for Suzuka Circuit that lets you sit in a seat and see the view before you buy.">鈴鹿サーキットの観戦席を3Dモデルで選べるサイト。購入前に、その席に座った視点からの景色を確認できる。</p>
+              <div class="project-detail-section">
+                <p class="project-detail-heading" data-en="Why I built it">なぜ作ったか</p>
+                <p class="project-detail-text" data-en="The idea came from an Instagram post by someone overseas who let people book airplane seats using a 3D model, and it really struck a chord with me. Suzuka Circuit is huge and seat prices are very high, and depending on the location you can end up walking quite a bit, so it's easy to choose the wrong seat. Inspired by that post, I wanted to let people choose their seat freely before buying.">作ろうと思ったきっかけは、とある海外のインスタの投稿でした。航空機の席の予約を3Dモデルでできるようにした投稿を見て、ビビッと来ました。鈴鹿サーキットは広いかつ、席代が非常に高いです。場所によってはかなり歩くので、席選びに失敗しがちです。インスタの投稿から、そんな席選びを買う前に自由にできるようにしたいと思って作りました。</p>
+              </div>
+              <div class="project-detail-section">
+                <p class="project-detail-heading" data-en="Key design choices">工夫した点</p>
+                <p class="project-detail-text" data-en="With a 3D model, the more detail you add, the heavier it gets. To keep motion light while delivering high-quality visuals and route information, deciding what to prioritize is crucial. I only render what's in view, recalculate shadows only when the viewing range changes instead of constantly, and run computation at a high rate while moving and a low rate while still.">3Dモデルなので、作り込めばその分だけ重くなります。軽量な動きかつ、高品質な見た目やルートの情報を実現するために、何を優先するのかが非常に重要です。見ている範囲だけ描画計算を行う。常に影を計算するのではなく、観る範囲が変わった時にする。計算速度を動いている時を高くして、静止している時は低くするなど。</p>
+              </div>
+            </div>
+            <div class="bottom">
+              <div class="stack-container">
+                <div class="stack-left">Stack</div>
+                <div class="stack-right">
+                  <span class="stack-box"><img src="https://cdn.simpleicons.org/threedotjs/FFFFFF" alt="" width="14" height="14" loading="lazy" onerror="this.remove()">Three.js</span>
+                  <span class="stack-box">GTAO</span>
+                  <span class="stack-box">HDRI</span>
+                  <span class="stack-box">InstancedMesh</span>
+                  <span class="stack-box"><img src="https://cdn.simpleicons.org/javascript/F7DF1E" alt="" width="14" height="14" loading="lazy" onerror="this.remove()">JavaScript</span>
+                  <span class="stack-box"><img src="https://cdn.simpleicons.org/html5/E34F26" alt="" width="14" height="14" loading="lazy" onerror="this.remove()">HTML/CSS</span>
+                  <span class="stack-box"><img src="https://cdn.simpleicons.org/python/3776AB" alt="" width="14" height="14" loading="lazy" onerror="this.remove()">Python</span>
+                  <span class="stack-box"><img src="https://cdn.simpleicons.org/numpy/013243" alt="" width="14" height="14" loading="lazy" onerror="this.remove()">NumPy</span>
+                  <span class="stack-box">Shapely</span>
+                  <span class="stack-box"><img src="https://cdn.simpleicons.org/scipy/8CAAE6" alt="" width="14" height="14" loading="lazy" onerror="this.remove()">SciPy</span>
+                  <span class="stack-box">glTF (.glb)</span>
+                  <span class="stack-box">国土地理院 標高タイル</span>
+                  <span class="stack-box"><img src="https://cdn.simpleicons.org/openstreetmap/7EBC6F" alt="" width="14" height="14" loading="lazy" onerror="this.remove()">OpenStreetMap</span>
+                  <span class="stack-box"><img src="https://cdn.simpleicons.org/githubpages/FFFFFF" alt="" width="14" height="14" loading="lazy" onerror="this.remove()">GitHub Pages</span>
+                  <span class="stack-box"><img src="https://cdn.simpleicons.org/githubactions/2088FF" alt="" width="14" height="14" loading="lazy" onerror="this.remove()">GitHub Actions</span>
+                </div>
+              </div>
+              <div class="buttons-container">
+                <a class="btn" href="https://github.com/HK-Kazuma/Fomular1_booking_site" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
               </div>
             </div>
           </div>
